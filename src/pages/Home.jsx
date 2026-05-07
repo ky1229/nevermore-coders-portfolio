@@ -3,6 +3,10 @@ import Irenea       from '../pictures/irenea.jpg';
 import Ellaga       from '../pictures/ellaga.jpg';
 import Huertas      from '../pictures/huertas.jpg';
 import Calumba      from '../pictures/calumba.jpg';
+import DarkIrenea   from '../pictures/dark-irenea.png';
+import DarkEllaga   from '../pictures/dark-ellaga.png';
+import DarkHuertas  from '../pictures/dark-huertas.png';
+import DarkCalumba  from '../pictures/dark-calumba.png';
 import NevermorePic  from '../pictures/white statue.jpg';
 import BlackStatue   from '../pictures/black_statue.jpg';
 import PurpleFlower from '../pictures/puple_flower.avif';
@@ -24,8 +28,10 @@ const EMBED = u => `https://www.figma.com/embed?embed_host=share&url=${encodeURI
 const members = [
   {
     id:"irenea", name:"Cail Mae\nIrenea", shortName:"Irenea", role:"Figma Designer", class:"Shadow Artisan",
-    img:Irenea, age:"22", birth:"March 19, 2004", address:"Labac Naic Cavite",
+    img:Irenea, darkImg:DarkIrenea, age:"22", birth:"March 19, 2004", address:"Labac Naic Cavite",
     email:"cail@nevermorecoders.ph", phone:"+63 912 345 6789",
+    resume:"/resumes/irenea-resume.pdf",
+    social:{ facebook:"https://facebook.com/", instagram:"https://instagram.com/", telegram:"https://t.me/" },
     hobby:["Watching movies","Cooking","Playing online games","Doing makeup"],
     about:"Creative visionary behind the Collective's visual identity. She specialises in Figma design, UI/UX, and visual storytelling that bridges aesthetics with function.",
     skills:["Figma","UI/UX Design","Brand Identity","Prototyping","Visual Design"],
@@ -37,8 +43,10 @@ const members = [
   },
   {
     id:"ellaga", name:"Juliana\nEllaga", shortName:"Ellaga", role:"Co-Figma Designer", class:"Pixel Witch",
-    img:Ellaga, age:"20", birth:"May 16, 2005", address:"San Juan 1, Ternate, Cavite",
+    img:Ellaga, darkImg:DarkEllaga, age:"20", birth:"May 16, 2005", address:"San Juan 1, Ternate, Cavite",
     email:"jul@nevermorecoders.ph", phone:"+63 913 345 6789",
+    resume:"/resumes/ellaga-resume.pdf",
+    social:{ facebook:"https://facebook.com/", instagram:"https://instagram.com/", telegram:"https://t.me/" },
     hobby:["Eating","Playing games","Watching movies"],
     about:"Brings creative precision to every design challenge. Her collaborative approach ensures the team's vision is always cohesive and impactful.",
     skills:["Figma","UI/UX Design","Brand Identity","Prototyping","Visual Design"],
@@ -50,8 +58,10 @@ const members = [
   },
   {
     id:"huertas", name:"Maria\nHuertas", shortName:"Huertas", role:"Project Manager", class:"Quest Commander",
-    img:Huertas, age:"24", birth:"October 9, 2001", address:"Malainen Park Residences",
+    img:Huertas, darkImg:DarkHuertas, age:"24", birth:"October 9, 2001", address:"Malainen Park Residences",
     email:"huertas@nevermorecoders.ph", phone:"+63 915 345 6789",
+    resume:"/resumes/huertas-resume.pdf",
+    social:{ facebook:"https://facebook.com/", instagram:"https://instagram.com/", telegram:"https://t.me/" },
     hobby:["Horror / Killer / Action movies","Mobile Legends (Rank Mythic 4)","Riding","Swimming (Magdagat)","Volleyball","Cooking","Laundry","Pet lover"],
     about:"The iron spine of the Collective. Ensures every project runs on time, on scope, and on budget — with a talent for keeping teams aligned across every discipline.",
     skills:["Project Planning","Agile/Scrum","Team Coordination","MS Office Suite","Networking & Security","Google Workspace"],
@@ -77,8 +87,10 @@ const members = [
   },
   {
     id:"calumba", name:"Jovine\nCalumba", shortName:"Calumba", role:"Developer", class:"Code Necromancer",
-    img:Calumba, age:"21", birth:"December 29, 2004", address:"Sitio Ul-Ong Sapang 1, Ternate, Cavite",
+    img:Calumba, darkImg:DarkCalumba, age:"21", birth:"December 29, 2004", address:"Sitio Ul-Ong Sapang 1, Ternate, Cavite",
     email:"calumba@nevermorecoders.ph", phone:"+63 914 345 6789",
+    resume:"/resumes/calumba-resume.pdf",
+    social:{ facebook:"https://facebook.com/", instagram:"https://instagram.com/", telegram:"https://t.me/" },
     hobby:["Watching movies","Cooking","Eating","Playing games","Painting","Sketching","Singing","Digital painting"],
     about:"Brings designs to life with clean, efficient code. Strong foundation in modern web technologies — performant, accessible, and maintainable.",
     skills:["React","JavaScript","HTML/CSS","Vite","Responsive Design"],
@@ -403,7 +415,6 @@ body {
 
 /* Right half swings outward from its left edge */
 .gate-container.open .gate-half.right {
-  /* We change the origin for the right gate so it swings like a real door */
   transform-origin: right center; 
   animation: gateSwingR 2s cubic-bezier(.77,0,.18,1) forwards;
 }
@@ -1999,6 +2010,49 @@ transition:color .3s;cursor:none
   background: rgba(197, 160, 89, 0.05);
 }
 
+/* ── SOCIAL LINKS ── */
+.social-links { display:flex; gap:14px; margin-left:260px; margin-top:20px; align-items:center; }
+.social-link { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:1px solid rgba(123,53,204,0.3); color:var(--black); text-decoration:none; font-size:16px; transition:all 0.3s cubic-bezier(.16,1,.3,1); background:transparent; }
+.social-link:hover { background:#7b35cc; border-color:#7b35cc; color:#fff; transform:translateY(-3px); }
+body.dark .social-link { border-color:rgba(201,160,240,0.3); color:#f0ede8; }
+body.dark .social-link:hover { background:#7b35cc; color:#fff; }
+
+/* ── CONTACT SOCIAL ROW ── */
+.c-social-lbl { font-family:'Julius Sans One',sans-serif; font-size:9px; letter-spacing:0.4em; color:var(--mist); text-transform:uppercase; margin:24px 0 12px; }
+.c-social-row { display:flex; flex-wrap:wrap; gap:10px; }
+.c-social-btn { display:flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--ash); border-radius:2px; text-decoration:none; font-family:'Julius Sans One',sans-serif; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--black); transition:all 0.3s ease; background:transparent; }
+.c-social-btn:hover { background:#7b35cc; border-color:#7b35cc; color:#fff; }
+body.dark .c-social-btn { border-color:rgba(255,255,255,0.1); color:#f0ede8; }
+body.dark .c-social-btn:hover { background:#7b35cc; border-color:#7b35cc; }
+
+/* ── DOWNLOAD RESUME ── */
+.pf-download { display:inline-flex; align-items:center; gap:8px; margin-top:20px; padding:12px 24px; border:1px solid var(--gold-accent); color:var(--gold-accent); font-family:'Julius Sans One',sans-serif; font-size:9px; letter-spacing:0.35em; text-transform:uppercase; text-decoration:none; border-radius:2px; transition:all 0.3s ease; background:transparent; cursor:pointer; }
+.pf-download:hover { background:var(--gold-accent); color:#fff; }
+body.dark .pf-download { border-color:#d4af37; color:#d4af37; }
+body.dark .pf-download:hover { background:#d4af37; color:#0d0d0f; }
+
+/* ── PROFILE SUBNAV ── */
+.pf-subnav { position:sticky; top:60px; z-index:100; background:var(--marble-white); border-bottom:1px solid var(--ash); display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
+.pf-subnav::-webkit-scrollbar { display:none; }
+.pf-subnav-link { font-family:'Julius Sans One',sans-serif; font-size:9px; letter-spacing:0.35em; text-transform:uppercase; color:var(--mist); padding:16px 20px; border-bottom:2px solid transparent; white-space:nowrap; cursor:pointer; transition:all 0.2s; background:none; border-top:none; border-left:none; border-right:none; }
+.pf-subnav-link:hover { color:var(--black); }
+.pf-subnav-link.act { color:#7b35cc; border-bottom-color:#7b35cc; }
+body.dark .pf-subnav { background:#0d0d0f; border-color:rgba(255,255,255,0.06); }
+body.dark .pf-subnav-link:hover { color:#f0ede8; }
+body.dark .pf-subnav-link.act { color:#c9a0f0; border-bottom-color:#c9a0f0; }
+
+/* ── ACCORDION ── */
+.accordion-item { border-bottom:1px solid var(--ash); }
+.accordion-header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; cursor:pointer; font-family:'Julius Sans One',sans-serif; font-size:10px; letter-spacing:0.4em; text-transform:uppercase; color:var(--mist); background:none; border:none; width:100%; text-align:left; transition:color 0.2s; }
+.accordion-header:hover { color:var(--black); }
+.accordion-arrow { font-size:12px; transition:transform 0.3s cubic-bezier(.16,1,.3,1); display:inline-block; }
+.accordion-arrow.open { transform:rotate(180deg); }
+.accordion-body { overflow:hidden; max-height:0; transition:max-height 0.45s cubic-bezier(.16,1,.3,1), padding 0.3s; }
+.accordion-body.open { max-height:1000px; padding-bottom:24px; }
+body.dark .accordion-item { border-color:rgba(255,255,255,0.07); }
+body.dark .accordion-header { color:var(--mist); }
+body.dark .accordion-header:hover { color:#f0ede8; }
+
 /* ── PROFILE HERO ── */
 .pf-hero {
   position: relative;
@@ -2021,9 +2075,9 @@ transition:color .3s;cursor:none
 
 .pf-img {
   width: 100%;
-  height: 80%; /* Shrinks the height slightly so it looks "framed" */
-  object-fit: contain; /* Prevents zooming/cropping that makes it look "big" */
-  transition: transform 0.8s ease;
+  height: 80%;
+  object-fit: contain;
+  transition: transform 0.8s ease, opacity 0.5s ease;
 }
 .pf-img-ov {
   position: absolute;
@@ -2163,7 +2217,7 @@ transition:color .3s;cursor:none
   .nav-cta               { font-size:9px; padding:8px 14px }
 
   .hero                  { padding:0 20px 80px; align-items:flex-end }
-  .hero-h                { font-size:clamp(36px,10vw,72px); letter-spacing:0.08em }
+  .hero-h                { font-size:clamp(36px,10vw,72px); letter-spacing:0.08em, margin-top:50px; }
   .hero-flower           { display:none }
   .hero-meta             { padding:20px 24px; max-width:100% }
   .hero-meta-txt         { font-size:13px }
@@ -2350,15 +2404,14 @@ const ScrollRaven = ({ isTransitioning }) => {
   return (
     <div style={{
       position: 'fixed',
-      top: '40%', // Positioned vertically in the upper half
-      right: '5%', // MOVED TO THE SIDE
-      zIndex: 50,  // Lowered slightly so it stays behind your text/buttons
-      pointerEvents: 'none', // Critical: allows clicking things "through" the raven
+      top: '40%', 
+      right: '5%', 
+      zIndex: 50,  
+      pointerEvents: 'none',
       perspective: '1200px', 
       transformStyle: 'preserve-3d',
     }}>
       <div style={{
-        // Combining side-drift, vertical-drift, and 3D zoom
         transform: isTransitioning 
           ? `translate3d(100vw, -100vh, 500px) rotate(45deg)` 
           : `translate3d(0, ${driftY}px, ${zoomZ}px) rotate(${-10 + (scrollProgress * 20)}deg)`,
@@ -2558,7 +2611,6 @@ function PaperManifesto() {
       if (total > 0) {
         p = Math.max(0, Math.min(1, -rect.top / total));
       } else {
-        // section is shorter than viewport — use centre visibility
         const mid = rect.top + rect.height / 2;
         p = 1 - Math.abs(mid - window.innerHeight / 2) / (window.innerHeight / 2);
         p = Math.max(0, Math.min(1, p));
@@ -3019,11 +3071,45 @@ function Terminal({ lines }) {
   );
 }
 
+// ── ACCORDION ITEM ────────────────────────────────────────────
+function AccordionItem({ label, children, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="accordion-item">
+      <button className="accordion-header" onClick={() => setOpen(o => !o)}>
+        {label}
+        <span className={`accordion-arrow${open ? ' open' : ''}`}>▼</span>
+      </button>
+      <div className={`accordion-body${open ? ' open' : ''}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 // ── PROFILE DETAIL ────────────────────────────────────────────
-function ProfilePage({ person, onBack, onViewOther, triggerFly }) {
-  const others = members.filter(m => m.id !== person.id);
-  useEffect(() => { window.scrollTo(0, 0); }, [person.id]);
+function ProfilePage({ person, onBack, onViewOther, triggerFly, dark }) {
+  const others  = members.filter(m => m.id !== person.id);
   const hobbies = Array.isArray(person.hobby) ? person.hobby : [person.hobby];
+  const [activeSection, setActiveSection] = useState('about');
+  const profileImg = dark && person.darkImg ? person.darkImg : person.img;
+
+  useEffect(() => { window.scrollTo(0, 0); }, [person.id]);
+
+  const sections = [
+    { id:'about',   label:'About'    },
+    { id:'hobbies', label:'Hobbies'  },
+    { id:'skills',  label:'Skills'   },
+    ...(person.workExperience ? [{ id:'work', label:'Work Exp' }] : []),
+    ...(person.education      ? [{ id:'edu',  label:'Education'}] : []),
+    { id:'projects',label:'Projects' },
+  ];
+
+  const scrollTo = (id) => {
+    setActiveSection(id);
+    const el = document.getElementById(`pf-section-${id}`);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  };
 
   return (
     <>
@@ -3035,9 +3121,10 @@ function ProfilePage({ person, onBack, onViewOther, triggerFly }) {
         <button className="pf-back" onClick={() => { triggerFly(); setTimeout(onBack, 900); }}>← Return</button>
       </nav>
 
+      {/* HERO */}
       <div className="pf-hero">
         <div className="pf-img-wrap">
-          <img src={person.img} alt={person.name} className="pf-img"/>
+          <img src={profileImg} alt={person.name} className="pf-img"/>
           <div className="pf-img-ov"/>
         </div>
         <div className="pf-txt pf-fade" style={{ animation:"fadeUp .8s .1s both" }}>
@@ -3049,119 +3136,160 @@ function ProfilePage({ person, onBack, onViewOther, triggerFly }) {
             <div className="pf-meta-item" style={{ color:"var(--mist)", marginTop:6 }}>{person.email}</div>
             <div className="pf-meta-item" style={{ color:"var(--mist)" }}>{person.phone}</div>
           </div>
+
+          {/* SOCIAL LINKS */}
+          {person.social && (
+            <div className="social-links">
+              {person.social.facebook && (
+                <a href={person.social.facebook} target="_blank" rel="noreferrer" className="social-link" title="Facebook">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+              )}
+              {person.social.instagram && (
+                <a href={person.social.instagram} target="_blank" rel="noreferrer" className="social-link" title="Instagram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+              )}
+              {person.social.telegram && (
+                <a href={person.social.telegram} target="_blank" rel="noreferrer" className="social-link" title="Telegram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                </a>
+              )}
+              {person.social.whatsapp && (
+                <a href={person.social.whatsapp} target="_blank" rel="noreferrer" className="social-link" title="WhatsApp">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </a>
+              )}
+            </div>
+          )}
+
+          {/* DOWNLOAD RESUME */}
+          <a href={person.resume || '#'} download className="pf-download">
+            ↓ Download Resume
+          </a>
         </div>
       </div>
 
+      {/* PROFILE SUBNAV */}
+      <div className="pf-subnav">
+        {sections.map(s => (
+          <button
+            key={s.id}
+            className={`pf-subnav-link${activeSection === s.id ? ' act' : ''}`}
+            onClick={() => scrollTo(s.id)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+
       <div className="pf-body">
-        {/* About */}
-        <div className="pf-sec"><p className="pf-lbl">About</p><p className="pf-about">{person.about}</p></div>
 
-        {/* Hobbies */}
-        <div className="pf-sec">
-          <p className="pf-lbl">Hobbies &amp; Interests</p>
-          <div className="pf-hobs">{hobbies.map((h,i)=><div className="pf-hob" key={i}>{h}</div>)}</div>
+        {/* ABOUT — Accordion */}
+        <div id="pf-section-about">
+          <AccordionItem label="About" defaultOpen={true}>
+            <p className="pf-about">{person.about}</p>
+          </AccordionItem>
         </div>
 
-        {/* Skills */}
-        <div className="pf-sec">
-          <p className="pf-lbl">Skills</p>
-          <div className="pf-skills">{person.skills.map(s=><div className="pf-skill" key={s}>{s}</div>)}</div>
+        {/* HOBBIES — Accordion */}
+        <div id="pf-section-hobbies">
+          <AccordionItem label="Hobbies & Interests">
+            <div className="pf-hobs">{hobbies.map((h,i)=><div className="pf-hob" key={i}>{h}</div>)}</div>
+          </AccordionItem>
         </div>
 
-        {/* Work Experience (Huertas only) */}
+        {/* SKILLS — Accordion */}
+        <div id="pf-section-skills">
+          <AccordionItem label="Skills">
+            <div className="pf-skills">{person.skills.map(s=><div className="pf-skill" key={s}>{s}</div>)}</div>
+          </AccordionItem>
+        </div>
+
+        {/* WORK EXPERIENCE — Accordion */}
         {person.workExperience && (
-          <div className="pf-sec">
-            <p className="pf-lbl">Work Experience</p>
-            <div className="pf-work-grid">
-              {person.workExperience.map((w,i)=>(
-                <div className="pf-work-item" key={i}>
-                  <div><div className="pf-work-role">{w.role}</div><div className="pf-work-co">{w.company}</div></div>
-                  <div className="pf-work-period">{w.period}</div>
-                </div>
-              ))}
-            </div>
+          <div id="pf-section-work">
+            <AccordionItem label="Work Experience">
+              <div className="pf-work-grid">
+                {person.workExperience.map((w,i)=>(
+                  <div className="pf-work-item" key={i}>
+                    <div><div className="pf-work-role">{w.role}</div><div className="pf-work-co">{w.company}</div></div>
+                    <div className="pf-work-period">{w.period}</div>
+                  </div>
+                ))}
+              </div>
+            </AccordionItem>
           </div>
         )}
 
-        {/* Education (Huertas only) */}
+        {/* EDUCATION — Accordion */}
         {person.education && (
-          <div className="pf-sec">
-            <p className="pf-lbl">Education</p>
-            <div className="pf-work-grid">
-              {person.education.map((e,i)=>(
-                <div className="pf-work-item" key={i}>
-                  <div><div className="pf-work-role">{e.deg}</div><div className="pf-work-co">{e.school}</div></div>
-                  <div className="pf-work-period">{e.year}</div>
-                </div>
-              ))}
-            </div>
+          <div id="pf-section-edu">
+            <AccordionItem label="Education">
+              <div className="pf-work-grid">
+                {person.education.map((e,i)=>(
+                  <div className="pf-work-item" key={i}>
+                    <div><div className="pf-work-role">{e.deg}</div><div className="pf-work-co">{e.school}</div></div>
+                    <div className="pf-work-period">{e.year}</div>
+                  </div>
+                ))}
+              </div>
+            </AccordionItem>
           </div>
         )}
 
-        {/* Personal Info (Huertas only) */}
+        {/* PERSONAL — Accordion (Huertas only) */}
         {person.personal && (
-          <div className="pf-sec">
-            <p className="pf-lbl">Personal Information</p>
+          <AccordionItem label="Personal Details">
             <div className="pf-personal-grid">
               {Object.entries(person.personal).map(([k,v])=>(
                 <div className="pf-personal-item" key={k}>
-                  <div className="pf-personal-k">{k.replace(/([A-Z])/g,' $1').trim()}</div>
-                  <div className="pf-personal-v">{v}</div>
+                  <div className="pf-lbl" style={{fontSize:8}}>{k.toUpperCase()}</div>
+                  <div style={{marginTop:4}}>{v}</div>
                 </div>
               ))}
             </div>
-          </div>
+          </AccordionItem>
         )}
 
-        {/* Projects */}
-        <div className="pf-sec">
-          <p className="pf-lbl">Projects</p>
-          <div className="pf-projs">
-            {person.projects.map(pr=>(
-              <div className="pf-proj" key={pr.title}>
-                <div className="pf-proj-yr">{pr.year}</div>
-                <div>
-                  <div className="pf-proj-title">{pr.title}</div>
-                  <div className="pf-proj-desc">{pr.desc}</div>
-                  {pr.figma && <a href={pr.figma} target="_blank" rel="noreferrer" className="pf-proj-fig">View on Figma</a>}
+        {/* PROJECTS — Accordion */}
+        <div id="pf-section-projects">
+          <AccordionItem label="Projects">
+            <div className="pf-cc-grid">
+              {person.projects.map((p,i)=>(
+                <div className="pf-cc" key={i}>
+                  <div className="pf-cc-year">{p.year}</div>
+                  <div className="pf-cc-title">{p.title}</div>
+                  <div className="pf-cc-desc">{p.desc}</div>
+                  <a href={p.figma} target="_blank" rel="noreferrer" className="pf-cc-link">Open Figma ↗</a>
                 </div>
+              ))}
+            </div>
+          </AccordionItem>
+        </div>
+
+        {/* VIEW OTHERS */}
+        <div className="pf-others">
+          <p className="pf-lbl" style={{marginBottom:20}}>Other Members</p>
+          <div className="pf-others-row">
+            {others.map(m=>(
+              <div className="pf-other" key={m.id} onClick={()=>{ triggerFly(); setTimeout(()=>onViewOther(m),900); }}>
+                <img src={dark && m.darkImg ? m.darkImg : m.img} alt={m.name} className="pf-other-img"/>
+                <div className="pf-other-name">{m.name.replace("\n"," ")}</div>
+                <div className="pf-other-role">{m.role}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Contact */}
-        <div className="pf-sec">
-          <p className="pf-lbl">Contact</p>
-          <div className="pf-cc-grid">
-            {[["Email",person.email],["Phone",person.phone],["Location","Philippines"],["Role",person.role]].map(([l,v])=>(
-              <div className="pf-cc" key={l}><div className="pf-cc-lbl">{l}</div><div className="pf-cc-val">{v}</div></div>
-            ))}
+        {/* CTA */}
+        <div className="pf-cta">
+          <div>
+            <p className="pf-lbl">Want to collaborate?</p>
+            <h2 className="sec-h" style={{fontSize:"clamp(28px,4vw,48px)"}}>Let's build<br/><em>something.</em></h2>
           </div>
+          <a href={`mailto:${person.email}`} className="pf-cta-btn">Send a Message →</a>
         </div>
-
-        {/* Other Members */}
-        {others.length > 0 && (
-          <div className="pf-sec">
-            <p className="pf-lbl">Other Members</p>
-            <div className="pf-others">
-              {others.map(o => (
-                <div className="pf-other" key={o.id} onClick={() => { triggerFly(); setTimeout(() => onViewOther(o), 900); }}>
-                  <img src={o.img} alt={o.name} className="pf-other-img"/>
-                  <div>
-                    <div className="pf-other-role">{o.role}</div>
-                    <div className="pf-other-name">{o.name.replace("\n"," ")}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="pf-cta">
-        <div className="pf-cta-txt">Shall we begin something extraordinary?</div>
-        <button className="pf-cta-btn">Get in Touch</button>
       </div>
     </>
   );
@@ -3246,7 +3374,7 @@ export default function App() {
               onMouseEnter={() => setHovMember(m.id)}
               onMouseLeave={() => setHovMember(null)}>
               <div className="arch">
-                <img src={m.img} alt={m.name}/>
+                <img src={dark && m.darkImg ? m.darkImg : m.img} alt={m.name}/>
                 <div className="arch-ov"/><div className="arch-border"/>
                 <div className="arch-info">
                   <div className="arch-role">{m.role}</div>
@@ -3354,6 +3482,7 @@ export default function App() {
               <>
                 <ProfilePage
                   person={person}
+                  dark={dark}
                   onBack={() => { setPerson(null); setPage("Profiles"); window.scrollTo(0,0); }}
                   onViewOther={m => { setPerson(m); window.scrollTo(0,0); }}
                   triggerFly={triggerFly}
@@ -3401,10 +3530,9 @@ export default function App() {
                     <div className="hero-txt">
                       <p className="hero-eye">Nevermore Coders · The Collective</p>
                       <h1 className="hero-h">
-                        <span className="row">We</span>
-                        <span className="row in">code</span>
-                        <span className="row">in the</span>
-                        <span className="row in"><em>dark.</em></span>
+                        <br></br>
+                        <span className="row in">Nevermore Coders</span>
+
                       </h1>
                       <div className="hero-meta">
                         <p className="hero-meta-txt">
@@ -3459,7 +3587,7 @@ export default function App() {
                         {[
                           {year:"2023",title:"The Collective Awakens",desc:"Four independent practitioners converged their crafts into one studio — built to solve problems no single mind could untangle alone."},
                           {year:"2024",title:"Recognition Earned",desc:"Recognised for pioneering approaches to design and development. Proof that dark aesthetics and sharp thinking coexist beautifully."},
-                          {year:"2025",title:"Pacific Expansion",desc:"Growing to serve Southeast Asia and the broader Pacific region — because the darkness has no borders."},
+                          {year:"2025",title:"Knowledge Expansion",desc:"Growing knowledge in programming language."},
                         ].map(m => (
                           <div className="ml-card" key={m.title}>
                             <div className="ml-year">{m.year}</div>
@@ -3528,6 +3656,23 @@ export default function App() {
                               <div className="c-info-val">{v}</div>
                             </div>
                           ))}
+
+                          {/* SOCIAL LINKS */}
+                          <div className="c-social-lbl">Find us on</div>
+                          <div className="c-social-row">
+                            <a href="https://facebook.com/" target="_blank" rel="noreferrer" className="c-social-btn">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                              Facebook
+                            </a>
+                            <a href="https://instagram.com/" target="_blank" rel="noreferrer" className="c-social-btn">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+                              Instagram
+                            </a>
+                            <a href="https://t.me/" target="_blank" rel="noreferrer" className="c-social-btn">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                              Telegram
+                            </a>
+                          </div>
                         </div>
                       </div>
                     </Fade>
